@@ -1,0 +1,25 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_seetings",
+  "info": {
+    "singularName": "site-seeting",
+    "pluralName": "site-seetings",
+    "displayName": "Site Seeting"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  }
+}

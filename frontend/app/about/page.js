@@ -1,0 +1,66 @@
+
+import Link from 'next/link'
+
+export default async function About() {
+
+  const data = await fetch(
+    'http://localhost:1337/api/about',
+    { cache: 'no-store' }
+  )
+
+  if (!data.ok) throw new Error('Failed to fetch about page')
+
+  const response = await data.json()
+  const about = response.data
+
+  return (
+    <div className="min-h-screen bg-slate-900 px-6 py-16">
+
+      <div className="max-w-3xl mx-auto">
+
+        {/* Heading */}
+        <div className="text-center mb-10">
+          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-5">
+            {about.title}
+          </h1>
+
+          <p className="text-slate-300 text-lg leading-relaxed whitespace-pre-line">
+            {about.description}
+          </p>
+        </div>
+
+        {/* Mission Section */}
+        <section className="bg-slate-800 border border-slate-700 rounded-2xl p-8 shadow-lg">
+
+          <h2 className="text-2xl font-bold text-white mb-4">
+            Our Mission
+          </h2>
+
+          <p className="text-slate-300 leading-relaxed whitespace-pre-line">
+            {about.mission}
+          </p>
+
+        </section>
+
+        {/* Explore Button */}
+        <div className="flex flex-wrap justify-center items-center gap-4 mt-8">
+          
+          <Link
+              href="/"
+              className="inline-flex items-center gap-2 border border-slate-600 text-slate-300 font-semibold px-6 py-3 rounded-xl hover:bg-slate-800 hover:text-white hover:border-blue-400 transition-all"
+                >
+             ← Back
+          </Link>
+
+          <Link
+            href="/blog"
+            className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-all"
+          >
+            Explore Our Blogs →
+          </Link>
+        </div>
+
+      </div>
+    </div>
+  )
+}
