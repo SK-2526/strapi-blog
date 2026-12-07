@@ -1,5 +1,84 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface SectionsCta extends Struct.ComponentSchema {
+  collectionName: 'components_sections_ctas';
+  info: {
+    displayName: 'CTA';
+  };
+  attributes: {
+    buttonLink: Schema.Attribute.String & Schema.Attribute.Required;
+    buttonText: Schema.Attribute.String & Schema.Attribute.Required;
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsFeature extends Struct.ComponentSchema {
+  collectionName: 'components_sections_features';
+  info: {
+    displayName: 'Feature';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    item: Schema.Attribute.Component<'shared.feature-item', true> &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsHero extends Struct.ComponentSchema {
+  collectionName: 'components_sections_heroes';
+  info: {
+    displayName: 'Hero';
+  };
+  attributes: {
+    buttonLink: Schema.Attribute.String;
+    buttonText: Schema.Attribute.String;
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'> &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsServices extends Struct.ComponentSchema {
+  collectionName: 'components_sections_services';
+  info: {
+    displayName: 'Services';
+  };
+  attributes: {
+    cards: Schema.Attribute.Component<'shared.service-card', true> &
+      Schema.Attribute.Required;
+    description: Schema.Attribute.Text;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsTestimonial extends Struct.ComponentSchema {
+  collectionName: 'components_sections_testimonial_s';
+  info: {
+    displayName: 'Testimonial ';
+  };
+  attributes: {
+    company: Schema.Attribute.String;
+    customerName: Schema.Attribute.String & Schema.Attribute.Required;
+    description: Schema.Attribute.String;
+    quote: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedFeatureItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_feature_items';
+  info: {
+    displayName: 'Feature Item';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedImage extends Struct.ComponentSchema {
   collectionName: 'components_shared_images';
   info: {
@@ -61,6 +140,21 @@ export interface SharedSeo extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedServiceCard extends Struct.ComponentSchema {
+  collectionName: 'components_shared_service_cards';
+  info: {
+    displayName: 'Service Card';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    icon: Schema.Attribute.Enumeration<
+      ['cloud', 'devops', 'security', 'development', 'support', 'database']
+    > &
+      Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedSlider extends Struct.ComponentSchema {
   collectionName: 'components_shared_sliders';
   info: {
@@ -76,11 +170,18 @@ export interface SharedSlider extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'sections.cta': SectionsCta;
+      'sections.feature': SectionsFeature;
+      'sections.hero': SectionsHero;
+      'sections.services': SectionsServices;
+      'sections.testimonial': SectionsTestimonial;
+      'shared.feature-item': SharedFeatureItem;
       'shared.image': SharedImage;
       'shared.media': SharedMedia;
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;
       'shared.seo': SharedSeo;
+      'shared.service-card': SharedServiceCard;
       'shared.slider': SharedSlider;
     }
   }

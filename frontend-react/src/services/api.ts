@@ -14,8 +14,16 @@ export async function fetchAPI<T>(
     { signal }
   ) 
 
+  // if (!response.ok) {
+  //   throw new Error(`API request failed: ${response.status}`)
+  // }
   if (!response.ok) {
-    throw new Error(`API request failed: ${response.status}`)
+  const errorData = await response.json()
+  console.error('Strapi API Error:', errorData)
+
+  throw new Error(
+    errorData.error?.message || `API request failed: ${response.status}`
+  )
   }
 
   if (!response.headers.get('content-type')?.includes('application/json')) {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { fetchAPI } from '../services/api'
 
+//TS Generics 
 export function useStrapi<T>(endpoint: string) {
 
   const [state, setState] = useState<{

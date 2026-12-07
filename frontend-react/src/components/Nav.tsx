@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import {  Link, useLocation } from 'react-router-dom'
 
 interface NavProps {
   logo: ReactNode
@@ -13,6 +13,7 @@ const Nav = ({ logo }: NavProps) => {
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Blog', href: '/blog' },
+    { name: 'Services', href: '/services' },
   ]
 
   return (

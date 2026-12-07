@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom'
 
 import Nav from './components/Nav'
 import Logo from './components/Logo'
+import Services from './pages/Services'
 
 const Home = lazy(() => import('./pages/Home'))
 const About = lazy(() => import('./pages/About'))
@@ -35,6 +36,8 @@ export default function App() {
             path="*"
             element={<p className="p-6">404 - Page not found</p>}
           />
+
+          <Route path='/services' element={<Services />} />
 
         </Routes>
 

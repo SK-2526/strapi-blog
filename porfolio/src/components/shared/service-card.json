@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_shared_service_cards",
+  "info": {
+    "displayName": "Service Card"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "icon": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "cloud",
+        "devops",
+        "security",
+        "development",
+        "support",
+        "database"
+      ]
+    }
+  },
+  "config": {}
+}
