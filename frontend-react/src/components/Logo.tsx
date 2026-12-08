@@ -17,7 +17,7 @@ export default function Logo() {
         <img
           src={mediaURL(logo.url)}
           alt={logo.alternativeText || 'Website Logo'}
-          className="h-16 w-auto object-contain"
+          className="h-18 w-auto object-contain"
         />
       ) : (
         <span className="text-xl font-bold text-white">

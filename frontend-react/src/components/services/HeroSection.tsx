@@ -4,8 +4,7 @@ interface Props {
   data: HeroSectionData
 }
 
-const STRAPI_URL =
-  import.meta.env.VITE_STRAPI_URL 
+const STRAPI_URL = import.meta.env.VITE_STRAPI_URL 
 
 export default function HeroSection({ data }: Props) {
 
@@ -54,7 +53,7 @@ export default function HeroSection({ data }: Props) {
             <img
               src={imageUrl}
               alt={data.image?.alternativeText || data.heading}
-              className="w-full h-96 max-w-xl rounded-2xl object-contain"
+              className="w-full h-110 rounded-2xl max-w-7xl "
             />
           </div>
         )}
