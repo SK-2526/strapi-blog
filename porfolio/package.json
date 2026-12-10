@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@strapi/database": "5.64.0",
+    "@strapi/icons": "^2.5.0",
     "@strapi/plugin-cloud": "5.64.0",
     "@strapi/plugin-users-permissions": "5.64.0",
     "@strapi/strapi": "5.64.0",
@@ -36,5 +37,8 @@
   "strapi": {
     "uuid": "0d80a3cb-4e25-4b7f-9155-492ca879a89e",
     "installId": "f08fdb8df5f875894c734a992eca0d9a5c87b94d146b9cef3a6661fd5e4f2dc0"
+  },
+  "devDependencies": {
+    "@types/react-dom": "^18.3.7"
   }
 }

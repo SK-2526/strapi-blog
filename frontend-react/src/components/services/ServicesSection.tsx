@@ -1,3 +1,4 @@
+
 import {
   Cloud,
   Workflow,
@@ -6,6 +7,8 @@ import {
   Headset,
   Database
 } from 'lucide-react'
+
+import DOMPurify from 'dompurify'
 
 import type {
   ServicesSectionData,
@@ -24,6 +27,32 @@ const iconMap = {
   support: Headset,
   database: Database
 } satisfies Record<ServiceIcon, typeof Cloud>
+
+// Extract SVG from the Strapi icon field
+function getIconSvg(value?: string | null): string {
+
+  if (!value) return ''
+
+  let svg = value.trim()
+
+  // Handle JSON-formatted icon values
+  if (!svg.startsWith('<svg')) {
+    try {
+      const parsed = JSON.parse(svg)
+      svg = parsed.svg || ''
+    } catch {
+      return ''
+    }
+  }
+
+  if (!svg.trim().startsWith('<svg')) return ''
+
+  return DOMPurify.sanitize(svg, {
+    USE_PROFILES: { svg: true },
+    FORBID_TAGS: ['style', 'foreignObject', 'use'],
+    FORBID_ATTR: ['style']
+  })
+}
 
 export default function ServicesSection({ data }: Props) {
 
@@ -52,7 +81,13 @@ export default function ServicesSection({ data }: Props) {
 
           {(data.cards ?? []).map((card) => {
 
-            const Icon = iconMap[card.icon] || Cloud
+            // Existing predefined icon
+            const Icon = card.icon
+              ? iconMap[card.icon]
+              : undefined
+
+            // Strapi custom SVG icon
+            const svgIcon = getIconSvg(card.iconSvg)
 
             return (
               <article
@@ -60,8 +95,32 @@ export default function ServicesSection({ data }: Props) {
                 className="bg-slate-900 border border-slate-800 rounded-2xl p-8 hover:border-blue-500 hover:-translate-y-1 transition-all duration-300"
               >
 
+                {/* Icon Rendering */}
                 <div className="w-14 h-14 bg-blue-600/10 rounded-xl flex items-center justify-center mb-6">
-                  <Icon size={28} className="text-blue-400" />
+
+                  {Icon ? (
+
+                    // Priority 1: Existing Lucide icon
+                    <Icon size={28} className="text-blue-400" />
+
+                  ) : svgIcon ? (
+
+                    // Priority 2: Strapi selected icon
+                    <span
+                      className="text-blue-400 [&_svg]:w-7 [&_svg]:h-7"
+                      aria-hidden="true"
+                      dangerouslySetInnerHTML={{
+                        __html: svgIcon
+                      }}
+                    />
+
+                  ) : (
+
+                    // Priority 3: Default icon
+                    <Cloud size={28} className="text-blue-400" />
+
+                  )}
+
                 </div>
 
                 <h3 className="text-xl font-semibold text-white mb-3">

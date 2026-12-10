@@ -7,7 +7,17 @@ module.exports = {
    *
    * This gives you an opportunity to extend code.
    */
-  register(/*{ strapi }*/) {},
+  /** @param {{ strapi: import('@strapi/strapi').Core.Strapi }} params */
+  register({ strapi } ) {
+    strapi.customFields.register({
+      name: 'icon-picker',
+      type: 'text',
+      inputSize: {
+        default: 12,
+        isResizable: true,
+      },
+    });
+  },
 
   /**
    * An asynchronous bootstrap function that runs before

@@ -15,7 +15,7 @@
     },
     "icon": {
       "type": "enumeration",
-      "required": true,
+      "required": false,
       "enum": [
         "cloud",
         "devops",
@@ -24,6 +24,10 @@
         "support",
         "database"
       ]
+    },
+    "iconSvg": {
+      "type": "customField",
+      "customField": "global::icon-picker"
     }
   },
   "config": {}

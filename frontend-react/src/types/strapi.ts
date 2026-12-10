@@ -72,11 +72,13 @@ export type ServiceIcon =
   | 'support'
   | 'database'
 
+
 export interface ServiceCard {
   id: number
   title: string
   description: string
-  icon: ServiceIcon
+  icon?: ServiceIcon | null 
+  iconSvg?: string | null
 }
 
 export interface ServicesSectionData extends BaseSection {
