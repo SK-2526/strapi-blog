@@ -64,20 +64,11 @@ export interface HeroSectionData extends BaseSection {
   buttonLink?: string | null
 }
 
-export type ServiceIcon =
-  | 'cloud'
-  | 'devops'
-  | 'security'
-  | 'development'
-  | 'support'
-  | 'database'
-
-
 export interface ServiceCard {
   id: number
   title: string
   description: string
-  icon?: ServiceIcon | null 
+  icon?: StrapiMedia | null
   iconSvg?: string | null
 }
 

@@ -15,15 +15,15 @@ export default function Services() {
 
     const endpoint = '/service-page?' 
     + [
-  'populate[sections][on][sections.hero][populate]=*',
+   'populate[sections][on][sections.hero][populate][0]=image',
 
-  'populate[sections][on][sections.services][populate]=*',
+  'populate[sections][on][sections.services][populate][cards][populate][0]=icon',
 
-  'populate[sections][on][sections.feature][populate]=*',
+  'populate[sections][on][sections.feature][populate][0]=item',
 
-  'populate[sections][on][sections.testimonial][populate]=*',
+  'populate[sections][on][sections.testimonial]=true',
 
-  'populate[sections][on][sections.cta][populate]=*'
+  'populate[sections][on][sections.cta]=true'
 
    ].join('&')
 

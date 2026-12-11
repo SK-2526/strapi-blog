@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
 
 interface NavProps {
   logo: ReactNode
@@ -27,16 +26,32 @@ const Nav = ({ logo }: NavProps) => {
         {logo}
 
         {/* Mobile View */}
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 rounded-lg text-white hover:bg-white/10"
-          aria-label={isOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={isOpen}
-          aria-controls="nav-menu"
-        >
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
+        {/* Mobile View */}
+<button
+  type="button"
+  onClick={() => setIsOpen(!isOpen)}
+  className="md:hidden p-2 rounded-lg text-white hover:bg-white/10"
+  aria-label={isOpen ? 'Close menu' : 'Open menu'}
+  aria-expanded={isOpen}
+  aria-controls="nav-menu"
+>
+  <svg
+    width="28"
+    height="28"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
+    {isOpen ? (
+      <path d="M6 6L18 18M18 6L6 18" />
+    ) : (
+      <path d="M4 6H20M4 12H20M4 18H20" />
+    )}
+  </svg>
+</button>
 
         {/* Navigation Links */}
         <ul

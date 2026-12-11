@@ -1,15 +1,10 @@
-import { CheckCircle2 } from 'lucide-react'
-
-import type {
-  FeaturesSectionData
-} from '../../types/strapi'
+import type { FeaturesSectionData } from '../../types/strapi'
 
 interface Props {
   data: FeaturesSectionData
 }
 
 export default function FeatureSection({ data }: Props) {
-
   return (
     <section className="bg-slate-900 px-6 py-20">
 
@@ -40,11 +35,23 @@ export default function FeatureSection({ data }: Props) {
               className="flex items-start gap-5 bg-slate-950 border border-slate-800 rounded-xl p-6 hover:border-blue-500 transition"
             >
 
+              {/* Check Circle Icon */}
               <div className="shrink-0 bg-blue-500/10 rounded-full p-3">
-                <CheckCircle2
-                  size={24}
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   className="text-blue-400"
-                />
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
               </div>
 
               <div>

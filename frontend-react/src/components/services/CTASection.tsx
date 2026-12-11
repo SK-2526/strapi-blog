@@ -1,15 +1,10 @@
-import { ArrowRight } from 'lucide-react'
-
-import type {
-  CTASectionData
-} from '../../types/strapi'
+import type { CTASectionData } from '../../types/strapi'
 
 interface Props {
   data: CTASectionData
 }
 
 export default function CTASection({ data }: Props) {
-
   return (
     <section className="bg-slate-950 px-6 py-16">
 
@@ -31,7 +26,20 @@ export default function CTASection({ data }: Props) {
           >
             {data.buttonText}
 
-            <ArrowRight size={20} />
+            {/* Arrow Icon */}
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
 
           </a>
 

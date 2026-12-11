@@ -117,6 +117,7 @@ const IconPicker = forwardRef<HTMLInputElement, Props>(
           style={{
             display: 'block',
             fontWeight: 600,
+            fontSize: 10,
             marginBottom: 8,
           }}
         >
@@ -150,7 +151,7 @@ const IconPicker = forwardRef<HTMLInputElement, Props>(
             />
           )}
 
-          <span>
+          <span style={{fontSize: 11}}>
             {selectedIconName ||
               (value ? 'Selected icon' : 'Choose an icon')}
           </span>
@@ -167,8 +168,8 @@ const IconPicker = forwardRef<HTMLInputElement, Props>(
               border: '1px solid #a5a5ba',
               borderRadius: 4,
               padding: 12,
-              marginTop: 8,
-            }}
+              marginTop: 8, 
+              }}
           >
 
             {/* Search input */}
@@ -182,13 +183,14 @@ const IconPicker = forwardRef<HTMLInputElement, Props>(
               style={{
                 width: '100%',
                 padding: 10,
+                fontSize: 13,
                 border: '1px solid #a5a5ba',
                 borderRadius: 4,
                 marginBottom: 12,
               }}
             />
 
-            <p style={{ marginBottom: 12 }}>
+            <p style={{ marginBottom: 12 , fontSize: 10 }}>
               {filteredIcons.length} icons available
             </p>
 
@@ -264,6 +266,7 @@ const IconPicker = forwardRef<HTMLInputElement, Props>(
               marginTop: 8,
               color: '#d02b20',
               cursor: 'pointer',
+              fontSize: 11
             }}
           >
             Remove icon

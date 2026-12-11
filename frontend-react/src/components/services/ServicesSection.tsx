@@ -1,34 +1,38 @@
-
-import {
-  Cloud,
-  Workflow,
-  ShieldCheck,
-  Code2,
-  Headset,
-  Database
-} from 'lucide-react'
-
 import DOMPurify from 'dompurify'
 
 import type {
-  ServicesSectionData,
-  ServiceIcon
+  ServicesSectionData
 } from '../../types/strapi'
 
 interface Props {
   data: ServicesSectionData
 }
 
-const iconMap = {
-  cloud: Cloud,
-  devops: Workflow,
-  security: ShieldCheck,
-  development: Code2,
-  support: Headset,
-  database: Database
-} satisfies Record<ServiceIcon, typeof Cloud>
+const STRAPI_URL =
+  import.meta.env.VITE_STRAPI_URL 
 
-// Extract SVG from the Strapi icon field
+// Get media icon URL from Strapi
+function getMediaUrl(url?: string | null): string {
+
+  if (!url) return ''
+
+  try {
+    const mediaUrl = new URL(url, STRAPI_URL)
+
+    if (
+      mediaUrl.protocol !== 'http:' &&
+      mediaUrl.protocol !== 'https:'
+    ) {
+      return ''
+    }
+
+    return mediaUrl.href
+  } catch {
+    return ''
+  }
+}
+
+// Extract SVG from Strapi custom icon picker
 function getIconSvg(value?: string | null): string {
 
   if (!value) return ''
@@ -81,47 +85,46 @@ export default function ServicesSection({ data }: Props) {
 
           {(data.cards ?? []).map((card) => {
 
-            // Existing predefined icon
-            const Icon = card.icon
-              ? iconMap[card.icon]
-              : undefined
-
-            // Strapi custom SVG icon
+            // Strapi custom icon picker
             const svgIcon = getIconSvg(card.iconSvg)
 
+            // Strapi Media Library icon
+            const mediaIcon = getMediaUrl(card.icon?.url)
             return (
               <article
                 key={card.id}
                 className="bg-slate-900 border border-slate-800 rounded-2xl p-8 hover:border-blue-500 hover:-translate-y-1 transition-all duration-300"
               >
 
-                {/* Icon Rendering */}
-                <div className="w-14 h-14 bg-blue-600/10 rounded-xl flex items-center justify-center mb-6">
+                {/* Dynamic Icon Rendering */}
+                
+                {(svgIcon || mediaIcon) && (
+                  <div className="w-14 h-14 mb-6 rounded-xl bg-blue-500/10 flex items-center justify-center p-2">
 
-                  {Icon ? (
+                    {svgIcon ? (
+                      // Strapi Icon Picker
+                      <span
+                        className="w-10 h-10 flex items-center justify-center text-blue-400
+                        [&_svg]:!w-full [&_svg]:!h-full [&_svg]:max-w-full [&_svg]:max-h-full"
+                        aria-hidden="true"
+                        dangerouslySetInnerHTML={{
+                          __html: svgIcon
+                        }}
+                      />
+                    ) : (
+                      // Strapi Media Library
+                      <img
+                        src={mediaIcon}
+                        alt=""
+                        aria-hidden="true"
+                        className="w-10 h-10 object-contain"
+                        width={40}
+                        height={40}
+                      />
+                    )}
 
-                    // Priority 1: Existing Lucide icon
-                    <Icon size={28} className="text-blue-400" />
-
-                  ) : svgIcon ? (
-
-                    // Priority 2: Strapi selected icon
-                    <span
-                      className="text-blue-400 [&_svg]:w-7 [&_svg]:h-7"
-                      aria-hidden="true"
-                      dangerouslySetInnerHTML={{
-                        __html: svgIcon
-                      }}
-                    />
-
-                  ) : (
-
-                    // Priority 3: Default icon
-                    <Cloud size={28} className="text-blue-400" />
-
-                  )}
-
-                </div>
+                  </div>
+                )}
 
                 <h3 className="text-xl font-semibold text-white mb-3">
                   {card.title}
@@ -138,7 +141,6 @@ export default function ServicesSection({ data }: Props) {
         </div>
 
       </div>
-
     </section>
   )
 }

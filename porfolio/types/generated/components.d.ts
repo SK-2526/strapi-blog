@@ -147,9 +147,7 @@ export interface SharedServiceCard extends Struct.ComponentSchema {
   };
   attributes: {
     description: Schema.Attribute.Text & Schema.Attribute.Required;
-    icon: Schema.Attribute.Enumeration<
-      ['cloud', 'devops', 'security', 'development', 'support', 'database']
-    >;
+    icon: Schema.Attribute.Media<'images' | 'files'>;
     iconSvg: Schema.Attribute.Text &
       Schema.Attribute.CustomField<'global::icon-picker'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;

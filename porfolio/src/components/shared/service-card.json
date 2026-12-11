@@ -13,21 +13,17 @@
       "type": "text",
       "required": true
     },
-    "icon": {
-      "type": "enumeration",
-      "required": false,
-      "enum": [
-        "cloud",
-        "devops",
-        "security",
-        "development",
-        "support",
-        "database"
-      ]
-    },
     "iconSvg": {
       "type": "customField",
       "customField": "global::icon-picker"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
     }
   },
   "config": {}
