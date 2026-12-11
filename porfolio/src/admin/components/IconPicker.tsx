@@ -264,7 +264,7 @@ const IconPicker = forwardRef<HTMLInputElement, Props>(
             onClick={() => selectIcon(null)}
             style={{
               marginTop: 8,
-              color: '#d02b20',
+              color: '#f87171',
               cursor: 'pointer',
               fontSize: 11
             }}
