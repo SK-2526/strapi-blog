@@ -2,12 +2,13 @@ import { Link } from 'react-router-dom'
 import { useStrapi } from '../hooks/useStrapi'
 import { mediaURL } from '../services/api'
 import type { HomeData } from '../types/strapi'
+import SEO from '../components/SEO'
 
 export default function Home() {
 
   const { data: home, loading, error } =
-    useStrapi<HomeData>('/home?populate=*')
-
+    useStrapi<HomeData>('/home?populate[heroImage]=true&populate[seo][populate][shareImage]=true')
+    
   if (loading) {
     return <p className="p-6">Loading...</p>
   }
@@ -18,6 +19,9 @@ export default function Home() {
 
   // Keep your existing return JSX here
   return (
+    <>
+    <SEO seo={home.seo} fallbackTitle={home.title} />
+
     <div className="min-h-screen bg-slate-900 px-6 py-16">
 
       <section className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
@@ -64,5 +68,6 @@ export default function Home() {
 
       </section>
     </div>
+  </>
   )
 }

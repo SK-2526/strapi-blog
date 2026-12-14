@@ -8,8 +8,7 @@ interface Props {
   data: ServicesSectionData
 }
 
-const STRAPI_URL =
-  import.meta.env.VITE_STRAPI_URL 
+const STRAPI_URL = import.meta.env.VITE_STRAPI_URL 
 
 // Get media icon URL from Strapi
 function getMediaUrl(url?: string | null): string {
@@ -60,6 +59,15 @@ function getIconSvg(value?: string | null): string {
 
 export default function ServicesSection({ data }: Props) {
 
+  const HeadingTag = data.headingTag || 'h2'
+
+  const headingClasses: Record<typeof HeadingTag, string> = {
+  h1: 'text-4xl sm:text-5xl md:text-6xl',
+  h2: 'text-3xl sm:text-4xl md:text-5xl',
+  h3: 'text-2xl sm:text-3xl md:text-3xl',
+  h4: 'text-xl sm:text-2xl md:text-2xl',
+}
+
   return (
     <section className="bg-slate-800 px-6 py-15">
 
@@ -68,9 +76,9 @@ export default function ServicesSection({ data }: Props) {
         {/* Section Heading */}
         <div className="text-center mb-14">
 
-          <h2 className="text-3xl md:text-4xl font-bold text-white">
+          <HeadingTag className={`${headingClasses[HeadingTag]} font-bold text-white text-center`}>
             {data.heading}
-          </h2>
+          </HeadingTag>
 
           {data.description && (
             <p className="text-slate-400 mt-4 max-w-2xl mx-auto">
@@ -85,34 +93,26 @@ export default function ServicesSection({ data }: Props) {
 
           {(data.cards ?? []).map((card) => {
 
-            // Strapi custom icon picker
             const svgIcon = getIconSvg(card.iconSvg)
-
-            // Strapi Media Library icon
             const mediaIcon = getMediaUrl(card.icon?.url)
+
             return (
               <article
                 key={card.id}
                 className="bg-slate-900 border border-slate-800 rounded-2xl p-8 hover:border-blue-500 hover:-translate-y-1 transition-all duration-300"
               >
 
-                {/* Dynamic Icon Rendering */}
-                
                 {(svgIcon || mediaIcon) && (
                   <div className="w-14 h-14 mb-6 rounded-xl bg-blue-500/10 flex items-center justify-center p-2">
 
                     {svgIcon ? (
-                      // Strapi Icon Picker
                       <span
                         className="w-10 h-10 flex items-center justify-center text-blue-400
                         [&_svg]:!w-full [&_svg]:!h-full [&_svg]:max-w-full [&_svg]:max-h-full"
                         aria-hidden="true"
-                        dangerouslySetInnerHTML={{
-                          __html: svgIcon
-                        }}
+                        dangerouslySetInnerHTML={{ __html: svgIcon }}
                       />
                     ) : (
-                      // Strapi Media Library
                       <img
                         src={mediaIcon}
                         alt=""

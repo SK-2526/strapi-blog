@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useStrapi } from '../hooks/useStrapi'
 import type { AboutData } from '../types/strapi'
+import SEO from '../components/SEO'
 
 export default function About() {
 
   const { data: about, loading, error } =
-    useStrapi<AboutData>('/about')
+    useStrapi<AboutData>('/about?populate[seo][populate][shareImage]=true')
 
   if (loading) {
     return <p className="p-6">Loading...</p>
@@ -17,6 +18,8 @@ export default function About() {
 
   // Keep your existing return JSX here
    return (
+    <>
+    <SEO seo={about.seo} fallbackTitle={about.title} />
     <div className="min-h-screen bg-slate-900 px-6 py-16">
 
       <div className="max-w-3xl mx-auto">
@@ -65,5 +68,6 @@ export default function About() {
 
       </div>
     </div>
+   </>
   )
 }

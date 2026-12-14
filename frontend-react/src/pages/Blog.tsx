@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useStrapi } from '../hooks/useStrapi'
 import type { Article } from '../types/strapi'
+import SEO from '../components/SEO'
 
 export default function Blog() {
 
   const { data: articles, loading, error } =
-    useStrapi<Article[]>('/articles?populate=*')
+    useStrapi<Article[]>('/articles?populate[category]=true&populate[seo][populate][shareImage]=true')
 
   if (loading) {
     return <p className="p-6">Loading articles...</p>
@@ -17,6 +18,7 @@ export default function Blog() {
 
   // Keep your existing return JSX here
   return (
+  <>
     <div className="min-h-screen bg-slate-800 px-6 py-12">
 
       {/* Heading */}
@@ -68,8 +70,9 @@ export default function Blog() {
 
           </div>
         ))}
-
+        <SEO fallbackTitle="Explore Blog" />
       </div>
     </div>
+  </>
   )
 }

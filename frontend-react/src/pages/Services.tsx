@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { fetchAPI } from '../services/api'
 import type { ServicesPageData } from '../types/strapi'
 import DynamicZone from '../components/services/DynamicZone'
+import SEO from '../components/SEO'
 
 export default function Services() {
 
@@ -15,7 +16,9 @@ export default function Services() {
 
     const endpoint = '/service-page?' 
     + [
-   'populate[sections][on][sections.hero][populate][0]=image',
+  'populate[seo][populate][shareImage]=true',
+
+  'populate[sections][on][sections.hero][populate][0]=image',
 
   'populate[sections][on][sections.services][populate][cards][populate][0]=icon',
 
@@ -75,8 +78,11 @@ export default function Services() {
   }
 
   return (
+    <>
+    <SEO seo={data.seo} fallbackTitle="Services" />
     <main className="min-h-screen bg-slate-950 text-white">
       <DynamicZone sections={data.sections} />
     </main>
+   </>
   )
 }

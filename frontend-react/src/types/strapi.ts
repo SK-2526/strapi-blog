@@ -1,3 +1,16 @@
+export interface SEOData {
+  metaTitle?: string
+  metaDescription?: string
+  canonicalURL?: string
+  metaRobots?: string
+  keywords?: string
+
+  shareImage?: {
+    url: string
+    alternativeText?: string
+  } | null
+}
+
 export interface Media {
   url: string
   alternativeText?: string | null
@@ -8,6 +21,7 @@ export interface HomeData {
   title: string
   description: string
   heroImage?: Media | null
+  seo?: SEOData | null
 }
 
 export interface AboutData {
@@ -15,6 +29,7 @@ export interface AboutData {
   title: string
   description: string
   mission: string
+  seo?: SEOData | null
 }
 
 export interface Article {
@@ -25,6 +40,7 @@ export interface Article {
   slug: string
   createdAt: string
   publishedAt?: string | null
+  seo?: SEOData | null
 
   category?: {
     name: string
@@ -37,7 +53,7 @@ export interface Article {
   cover?: Media | null
 }
 
-export interface SiteSettingsData {
+export interface SiteSettingsData {        //Logo
   id: number
   logo?: Media | null
 }
@@ -62,6 +78,7 @@ export interface HeroSectionData extends BaseSection {
   image: StrapiMedia | null
   buttonText?: string | null
   buttonLink?: string | null
+  imagePosition?: 'left' | 'right' | null
 }
 
 export interface ServiceCard {
@@ -75,6 +92,7 @@ export interface ServiceCard {
 export interface ServicesSectionData extends BaseSection {
   __component: 'sections.services'
   heading: string
+  headingTag?: 'h1'| 'h2' | 'h3' | 'h4' | null
   description?: string | null
   cards: ServiceCard[]
 }
@@ -120,4 +138,5 @@ export interface ServicesPageData {
   documentId: string
   title: string
   sections: DynamicSection[]
+  seo?: SEOData | null
 }

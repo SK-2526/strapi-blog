@@ -24,7 +24,6 @@
         "images",
         "files",
         "videos",
-
         "audios"
       ]
     },
@@ -33,6 +32,14 @@
     },
     "buttonLink": {
       "type": "string"
+    },
+    "imagePosition": {
+      "type": "enumeration",
+      "default": "right",
+      "enum": [
+        "left",
+        "right"
+      ]
     }
   },
   "config": {}

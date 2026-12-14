@@ -14,13 +14,33 @@ export default function HeroSection({ data }: Props) {
       : `${STRAPI_URL}${data.image.url}`
     : null
 
+    //Default image position
+    const imagePosition= data.imagePosition?? 'right'
+
+    //Desktop Position
+    const imageOrder= imagePosition === 'left'? 'md:order-1' : 'md:order-2'
+
+    //Content Order
+    const contentOrder= imagePosition === 'left'? 'md:order-2' : 'md:order-1'
+
   return (
     <section className="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-6 py-20">
 
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
 
+        {/* Right Image */}
+        {imageUrl && (
+          <div className= {`order-1 flex justify-center ${imageOrder}`}>
+            <img
+              src={imageUrl}
+              alt={data.image?.alternativeText || data.heading}
+              className="w-full h-110 rounded-2xl max-w-7xl "
+            />
+          </div>
+        )}
+       
         {/* Left Content */}
-        <div>
+        <div className={`order-2 ${contentOrder}`}>
 
           {data.eyebrow && (
             <span className="text-blue-400 uppercase tracking-widest text-sm font-semibold">
@@ -46,17 +66,6 @@ export default function HeroSection({ data }: Props) {
           )}
 
         </div>
-
-        {/* Right Image */}
-        {imageUrl && (
-          <div className="flex justify-center">
-            <img
-              src={imageUrl}
-              alt={data.image?.alternativeText || data.heading}
-              className="w-full h-110 rounded-2xl max-w-7xl "
-            />
-          </div>
-        )}
 
       </div>
 

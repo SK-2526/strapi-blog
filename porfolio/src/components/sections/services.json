@@ -17,6 +17,16 @@
       "component": "shared.service-card",
       "repeatable": true,
       "required": true
+    },
+    "headingTag": {
+      "type": "enumeration",
+      "default": "h2",
+      "enum": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ]
     }
   },
   "config": {}
