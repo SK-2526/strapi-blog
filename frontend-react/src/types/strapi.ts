@@ -106,6 +106,7 @@ export interface FeatureItem {
 export interface FeaturesSectionData extends BaseSection {
   __component: 'sections.feature'
   heading: string
+  headingTag?: 'h1'| 'h2' | 'h3' | 'h4' | null
   description?: string | null
   item: FeatureItem[]
 }
