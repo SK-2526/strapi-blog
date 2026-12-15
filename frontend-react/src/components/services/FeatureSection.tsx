@@ -9,12 +9,11 @@ export default function FeatureSection({ data }: Props) {
   const HeadingTag = data.headingTag || 'h2'
 
   const headingClasses: Record<typeof HeadingTag, string> = {
-  h1: 'text-4xl sm:text-5xl md:text-6xl',
-  h2: 'text-3xl sm:text-4xl md:text-4xl',
-  h3: 'text-2xl sm:text-3xl md:text-3xl',
-  h4: 'text-xl sm:text-2xl md:text-2xl',
+    h1: 'text-4xl sm:text-5xl md:text-6xl',
+    h2: 'text-3xl sm:text-4xl md:text-4xl',
+    h3: 'text-2xl sm:text-3xl md:text-3xl',
+    h4: 'text-xl sm:text-2xl md:text-2xl',
 }
-  
   return (
     <section className="bg-slate-900 px-6 py-20">
 

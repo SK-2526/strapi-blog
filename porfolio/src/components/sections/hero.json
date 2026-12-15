@@ -16,30 +16,16 @@
       "type": "text",
       "required": true
     },
-    "image": {
-      "type": "media",
-      "multiple": false,
-      "required": true,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
-    },
     "buttonText": {
       "type": "string"
     },
     "buttonLink": {
       "type": "string"
     },
-    "imagePosition": {
-      "type": "enumeration",
-      "default": "right",
-      "enum": [
-        "left",
-        "right"
-      ]
+    "imageSettings": {
+      "type": "component",
+      "component": "shared.hero-image-settings",
+      "repeatable": false
     }
   },
   "config": {}

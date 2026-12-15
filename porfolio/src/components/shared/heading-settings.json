@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_shared_heading_settings",
+  "info": {
+    "displayName": "Heading Settings"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "headingTag": {
+      "type": "enumeration",
+      "default": "h2",
+      "enum": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ]
+    }
+  },
+  "config": {}
+}

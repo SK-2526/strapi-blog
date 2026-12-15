@@ -75,10 +75,14 @@ export interface HeroSectionData extends BaseSection {
   eyebrow?: string | null
   heading: string
   description: string
-  image: StrapiMedia | null
+  // image: StrapiMedia | null
   buttonText?: string | null
   buttonLink?: string | null
-  imagePosition?: 'left' | 'right' | null
+  // imagePosition?: 'left' | 'right' | null
+  imageSettings?: {
+  image: StrapiMedia | null
+  imagePosition: "left" | "right" | null;
+         };
 }
 
 export interface ServiceCard {
@@ -89,10 +93,13 @@ export interface ServiceCard {
   iconSvg?: string | null
 }
 
+export interface HeadingSettings {
+  heading: string | null
+  headingTag?: 'h1' | 'h2' | 'h3' | 'h4' | null
+}
 export interface ServicesSectionData extends BaseSection {
   __component: 'sections.services'
-  heading: string
-  headingTag?: 'h1'| 'h2' | 'h3' | 'h4' | null
+  headingSettings: HeadingSettings
   description?: string | null
   cards: ServiceCard[]
 }

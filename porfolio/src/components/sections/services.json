@@ -5,10 +5,6 @@
   },
   "options": {},
   "attributes": {
-    "heading": {
-      "type": "string",
-      "required": true
-    },
     "description": {
       "type": "text"
     },
@@ -18,15 +14,10 @@
       "repeatable": true,
       "required": true
     },
-    "headingTag": {
-      "type": "enumeration",
-      "default": "h2",
-      "enum": [
-        "h1",
-        "h2",
-        "h3",
-        "h4"
-      ]
+    "headingSettings": {
+      "type": "component",
+      "component": "shared.heading-settings",
+      "repeatable": false
     }
   },
   "config": {}

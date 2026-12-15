@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_shared_hero_image_settings",
+  "info": {
+    "displayName": "Hero Image Settings"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "imagePosition": {
+      "type": "enumeration",
+      "default": "right",
+      "enum": [
+        "left",
+        "right"
+      ]
+    }
+  },
+  "config": {}
+}

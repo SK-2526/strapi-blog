@@ -8,7 +8,7 @@ export default function Services() {
 
   const [data, setData] = useState<ServicesPageData | null>(null)
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState <string | null>(null)
 
   useEffect(() => {
 
@@ -18,9 +18,9 @@ export default function Services() {
     + [
   'populate[seo][populate][shareImage]=true',
 
-  'populate[sections][on][sections.hero][populate][0]=image',
+  'populate[sections][on][sections.hero][populate][imageSettings][populate][image]=true',
 
-  'populate[sections][on][sections.services][populate][cards][populate][0]=icon',
+  'populate[sections][on][sections.services][populate][headingSettings]=true&populate[sections][on][sections.services][populate][cards][populate][0]=icon',
 
   'populate[sections][on][sections.feature][populate][0]=item',
 

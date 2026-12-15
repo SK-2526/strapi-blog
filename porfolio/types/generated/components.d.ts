@@ -39,10 +39,10 @@ export interface SectionsHero extends Struct.ComponentSchema {
     description: Schema.Attribute.Text & Schema.Attribute.Required;
     eyebrow: Schema.Attribute.String;
     heading: Schema.Attribute.Text & Schema.Attribute.Required;
-    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'> &
-      Schema.Attribute.Required;
-    imagePosition: Schema.Attribute.Enumeration<['left', 'right']> &
-      Schema.Attribute.DefaultTo<'right'>;
+    imageSettings: Schema.Attribute.Component<
+      'shared.hero-image-settings',
+      false
+    >;
   };
 }
 
@@ -55,9 +55,10 @@ export interface SectionsServices extends Struct.ComponentSchema {
     cards: Schema.Attribute.Component<'shared.service-card', true> &
       Schema.Attribute.Required;
     description: Schema.Attribute.Text;
-    heading: Schema.Attribute.String & Schema.Attribute.Required;
-    headingTag: Schema.Attribute.Enumeration<['h1', 'h2', 'h3', 'h4']> &
-      Schema.Attribute.DefaultTo<'h2'>;
+    headingSettings: Schema.Attribute.Component<
+      'shared.heading-settings',
+      false
+    >;
   };
 }
 
@@ -82,6 +83,30 @@ export interface SharedFeatureItem extends Struct.ComponentSchema {
   attributes: {
     description: Schema.Attribute.Text & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedHeadingSettings extends Struct.ComponentSchema {
+  collectionName: 'components_shared_heading_settings';
+  info: {
+    displayName: 'Heading Settings';
+  };
+  attributes: {
+    heading: Schema.Attribute.String;
+    headingTag: Schema.Attribute.Enumeration<['h1', 'h2', 'h3', 'h4']> &
+      Schema.Attribute.DefaultTo<'h2'>;
+  };
+}
+
+export interface SharedHeroImageSettings extends Struct.ComponentSchema {
+  collectionName: 'components_shared_hero_image_settings';
+  info: {
+    displayName: 'Hero Image Settings';
+  };
+  attributes: {
+    image: Schema.Attribute.Media<'images' | 'files'>;
+    imagePosition: Schema.Attribute.Enumeration<['left', 'right']> &
+      Schema.Attribute.DefaultTo<'right'>;
   };
 }
 
@@ -184,6 +209,8 @@ declare module '@strapi/strapi' {
       'sections.services': SectionsServices;
       'sections.testimonial': SectionsTestimonial;
       'shared.feature-item': SharedFeatureItem;
+      'shared.heading-settings': SharedHeadingSettings;
+      'shared.hero-image-settings': SharedHeroImageSettings;
       'shared.image': SharedImage;
       'shared.media': SharedMedia;
       'shared.quote': SharedQuote;

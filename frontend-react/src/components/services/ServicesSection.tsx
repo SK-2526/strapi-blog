@@ -1,3 +1,4 @@
+
 import DOMPurify from 'dompurify'
 
 import type {
@@ -8,9 +9,19 @@ interface Props {
   data: ServicesSectionData
 }
 
-const STRAPI_URL = import.meta.env.VITE_STRAPI_URL 
+const STRAPI_URL = import.meta.env.VITE_STRAPI_URL
 
-// Get media icon URL from Strapi
+type HeadingTag = 'h1' | 'h2' | 'h3' | 'h4'
+
+// Responsive heading styles
+const headingClasses: Record<HeadingTag, string> = {
+  h1: 'text-4xl sm:text-5xl md:text-6xl',
+  h2: 'text-3xl sm:text-4xl md:text-5xl',
+  h3: 'text-2xl sm:text-3xl md:text-3xl',
+  h4: 'text-xl sm:text-2xl md:text-2xl'
+}
+
+// media icon URL from Strapi
 function getMediaUrl(url?: string | null): string {
 
   if (!url) return ''
@@ -38,7 +49,6 @@ function getIconSvg(value?: string | null): string {
 
   let svg = value.trim()
 
-  // Handle JSON-formatted icon values
   if (!svg.startsWith('<svg')) {
     try {
       const parsed = JSON.parse(svg)
@@ -59,14 +69,12 @@ function getIconSvg(value?: string | null): string {
 
 export default function ServicesSection({ data }: Props) {
 
-  const HeadingTag = data.headingTag || 'h2'
+  // Heading Settings from Strapi
+  const heading = data.headingSettings?.heading || ''
 
-  const headingClasses: Record<typeof HeadingTag, string> = {
-  h1: 'text-4xl sm:text-5xl md:text-6xl',
-  h2: 'text-3xl sm:text-4xl md:text-5xl',
-  h3: 'text-2xl sm:text-3xl md:text-3xl',
-  h4: 'text-xl sm:text-2xl md:text-2xl',
-}
+  const headingTag: HeadingTag = data.headingSettings?.headingTag || 'h2'
+
+  const HeadingTag = headingTag
 
   return (
     <section className="bg-slate-800 px-6 py-15">
@@ -76,9 +84,13 @@ export default function ServicesSection({ data }: Props) {
         {/* Section Heading */}
         <div className="text-center mb-14">
 
-          <HeadingTag className={`${headingClasses[HeadingTag]} font-bold text-white text-center`}>
-            {data.heading}
-          </HeadingTag>
+          {heading && (
+            <HeadingTag
+              className={`${headingClasses[headingTag]} font-bold text-white text-center`}
+            >
+              {heading}
+            </HeadingTag>
+          )}
 
           {data.description && (
             <p className="text-slate-400 mt-4 max-w-2xl mx-auto">
