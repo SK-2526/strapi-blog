@@ -20,9 +20,10 @@ export interface SectionsFeature extends Struct.ComponentSchema {
   };
   attributes: {
     description: Schema.Attribute.Text;
-    heading: Schema.Attribute.String & Schema.Attribute.Required;
-    headingTag: Schema.Attribute.Enumeration<['h1', 'h2', 'h3', 'h4']> &
-      Schema.Attribute.DefaultTo<'h2'>;
+    headingSettings: Schema.Attribute.Component<
+      'shared.heading-settings',
+      false
+    >;
     item: Schema.Attribute.Component<'shared.feature-item', true> &
       Schema.Attribute.Required;
   };

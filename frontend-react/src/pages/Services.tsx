@@ -22,7 +22,7 @@ export default function Services() {
 
   'populate[sections][on][sections.services][populate][headingSettings]=true&populate[sections][on][sections.services][populate][cards][populate][0]=icon',
 
-  'populate[sections][on][sections.feature][populate][0]=item',
+  'populate[sections][on][sections.feature][populate][headingSettings]=true&populate[sections][on][sections.feature][populate][item]=true',
 
   'populate[sections][on][sections.testimonial]=true',
 
