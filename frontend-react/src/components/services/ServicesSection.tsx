@@ -141,7 +141,6 @@ export default function ServicesSection({ data }: Props) {
             <HeadingTag
               className={`${headingClasses[headingTag]} font-bold text-white text-center`}
             >
-
               {isLinkEnabled ? (
 
                 isInternalLink ? (
