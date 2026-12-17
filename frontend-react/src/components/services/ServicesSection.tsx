@@ -1,5 +1,6 @@
 
 import DOMPurify from 'dompurify'
+import { Link } from 'react-router-dom'
 
 import type {
   ServicesSectionData
@@ -21,7 +22,7 @@ const headingClasses: Record<HeadingTag, string> = {
   h4: 'text-xl sm:text-2xl md:text-2xl'
 }
 
-// media icon URL from Strapi
+// Media icon URL from Strapi
 function getMediaUrl(url?: string | null): string {
 
   if (!url) return ''
@@ -72,9 +73,61 @@ export default function ServicesSection({ data }: Props) {
   // Heading Settings from Strapi
   const heading = data.headingSettings?.heading || ''
 
-  const headingTag: HeadingTag = data.headingSettings?.headingTag || 'h2'
+  const headingTag: HeadingTag =
+    data.headingSettings?.headingTag || 'h2'
+
+  const highlightText = data.headingSettings?.highlightText || ''
+  const highlightColor = data.headingSettings?.highlightColor
 
   const HeadingTag = headingTag
+
+  // Link Settings from Strapi
+  const linkSettings = data.headingSettings?.linkSettings
+
+  const linkUrl = linkSettings?.url?.trim() || ''
+
+  const isInternalLink =
+    linkUrl.startsWith('/') && !linkUrl.startsWith('//')
+
+  // Validate external URL
+  let isSafeExternalLink = false
+
+  try {
+    const parsedUrl = new URL(linkUrl)
+
+    isSafeExternalLink = [
+      'http:',
+      'https:',
+      'mailto:',
+      'tel:'
+    ].includes(parsedUrl.protocol)
+  } catch {
+    isSafeExternalLink = false
+  }
+
+  const isLinkEnabled =
+    linkSettings?.enabled &&
+    linkUrl &&
+    (isInternalLink || isSafeExternalLink)
+
+  // Heading content with existing highlight functionality
+  const headingContent = (
+    <>
+      {highlightText && heading.includes(highlightText) ? (
+        <>
+          {heading.split(highlightText)[0]}
+
+          <span style={{ color: highlightColor }}>
+            {highlightText}
+          </span>
+
+          {heading.split(highlightText).slice(1).join(highlightText)}
+        </>
+      ) : (
+        heading
+      )}
+    </>
+  )
 
   return (
     <section className="bg-slate-800 px-6 py-15">
@@ -88,7 +141,47 @@ export default function ServicesSection({ data }: Props) {
             <HeadingTag
               className={`${headingClasses[headingTag]} font-bold text-white text-center`}
             >
-              {heading}
+
+              {isLinkEnabled ? (
+
+                isInternalLink ? (
+                  <Link
+                    to={linkUrl}
+                    target={
+                      linkSettings?.openInNewTab
+                        ? '_blank'
+                        : undefined
+                    }
+                    rel={
+                      linkSettings?.openInNewTab
+                        ? 'noopener noreferrer'
+                        : undefined
+                    }
+                    className="cursor-pointer hover:no-underline"
+                  >
+                    {headingContent}
+                  </Link>
+                ) : (
+                  <a
+                    href={linkUrl}
+                    target={
+                      linkSettings?.openInNewTab
+                        ? '_blank'
+                        : undefined
+                    }
+                    rel={
+                      linkSettings?.openInNewTab
+                        ? 'noopener noreferrer'
+                        : undefined
+                    }
+                    className="cursor-pointer hover:no-underline"
+                  >
+                    {headingContent}
+                  </a>
+                )
+              ) : (
+                headingContent
+              )}
             </HeadingTag>
           )}
 

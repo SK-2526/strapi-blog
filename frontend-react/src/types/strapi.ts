@@ -70,15 +70,29 @@ export interface BaseSection {
   id: number
 }
 
+export interface LinkSettings {
+  enabled: boolean;
+  url?: string;
+  openInNewTab?: boolean;
+}
+
+export interface HeadingSettings {
+  heading: string | null
+  headingTag?: 'h1' | 'h2' | 'h3' | 'h4' | null
+  highlightText?: string
+  highlightColor?: string
+  
+  linkSettings?: LinkSettings;
+}
+
 export interface HeroSectionData extends BaseSection {
   __component: 'sections.hero'
   eyebrow?: string | null
-  heading: string
+  // heading: string
+  headingSettings?: HeadingSettings | null
   description: string
-  // image: StrapiMedia | null
   buttonText?: string | null
   buttonLink?: string | null
-  // imagePosition?: 'left' | 'right' | null
   imageSettings?: {
   image: StrapiMedia | null
   imagePosition: "left" | "right" | null;
@@ -93,13 +107,9 @@ export interface ServiceCard {
   iconSvg?: string | null
 }
 
-export interface HeadingSettings {
-  heading: string | null
-  headingTag?: 'h1' | 'h2' | 'h3' | 'h4' | null
-}
 export interface ServicesSectionData extends BaseSection {
   __component: 'sections.services'
-  headingSettings: HeadingSettings
+  headingSettings: HeadingSettings 
   description?: string | null
   cards: ServiceCard[]
 }

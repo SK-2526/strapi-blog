@@ -18,9 +18,9 @@ export default function Services() {
     + [
   'populate[seo][populate][shareImage]=true',
 
-  'populate[sections][on][sections.hero][populate][imageSettings][populate][image]=true',
+  'populate[sections][on][sections.hero][populate][headingSettings]=true&populate[sections][on][sections.hero][populate][imageSettings][populate][image]=true',
 
-  'populate[sections][on][sections.services][populate][headingSettings]=true&populate[sections][on][sections.services][populate][cards][populate][0]=icon',
+  'populate[sections][on][sections.services][populate][headingSettings][populate][linkSettings]=true&populate[sections][on][sections.services][populate][cards][populate][0]=icon',
 
   'populate[sections][on][sections.feature][populate][headingSettings]=true&populate[sections][on][sections.feature][populate][item]=true',
 

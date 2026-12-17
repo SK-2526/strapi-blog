@@ -17,6 +17,17 @@
         "h3",
         "h4"
       ]
+    },
+    "highlightText": {
+      "type": "string"
+    },
+    "highlightColor": {
+      "type": "string"
+    },
+    "linkSettings": {
+      "type": "component",
+      "component": "shared.link-settings",
+      "repeatable": false
     }
   },
   "config": {}

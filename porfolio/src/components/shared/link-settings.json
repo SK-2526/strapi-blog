@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_link_settings",
+  "info": {
+    "displayName": "LinkSettings"
+  },
+  "options": {},
+  "attributes": {
+    "enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "url": {
+      "type": "string"
+    },
+    "openInNewTab": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "config": {}
+}

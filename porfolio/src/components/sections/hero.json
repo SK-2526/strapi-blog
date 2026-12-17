@@ -8,10 +8,6 @@
     "eyebrow": {
       "type": "string"
     },
-    "heading": {
-      "type": "text",
-      "required": true
-    },
     "description": {
       "type": "text",
       "required": true
@@ -25,6 +21,11 @@
     "imageSettings": {
       "type": "component",
       "component": "shared.hero-image-settings",
+      "repeatable": false
+    },
+    "headingSettings": {
+      "type": "component",
+      "component": "shared.heading-settings",
       "repeatable": false
     }
   },

@@ -39,7 +39,10 @@ export interface SectionsHero extends Struct.ComponentSchema {
     buttonText: Schema.Attribute.String;
     description: Schema.Attribute.Text & Schema.Attribute.Required;
     eyebrow: Schema.Attribute.String;
-    heading: Schema.Attribute.Text & Schema.Attribute.Required;
+    headingSettings: Schema.Attribute.Component<
+      'shared.heading-settings',
+      false
+    >;
     imageSettings: Schema.Attribute.Component<
       'shared.hero-image-settings',
       false
@@ -96,6 +99,9 @@ export interface SharedHeadingSettings extends Struct.ComponentSchema {
     heading: Schema.Attribute.String;
     headingTag: Schema.Attribute.Enumeration<['h1', 'h2', 'h3', 'h4']> &
       Schema.Attribute.DefaultTo<'h2'>;
+    highlightColor: Schema.Attribute.String;
+    highlightText: Schema.Attribute.String;
+    linkSettings: Schema.Attribute.Component<'shared.link-settings', false>;
   };
 }
 
@@ -119,6 +125,18 @@ export interface SharedImage extends Struct.ComponentSchema {
   };
   attributes: {
     mediaa: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+  };
+}
+
+export interface SharedLinkSettings extends Struct.ComponentSchema {
+  collectionName: 'components_shared_link_settings';
+  info: {
+    displayName: 'LinkSettings';
+  };
+  attributes: {
+    enabled: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    url: Schema.Attribute.String;
   };
 }
 
@@ -213,6 +231,7 @@ declare module '@strapi/strapi' {
       'shared.heading-settings': SharedHeadingSettings;
       'shared.hero-image-settings': SharedHeroImageSettings;
       'shared.image': SharedImage;
+      'shared.link-settings': SharedLinkSettings;
       'shared.media': SharedMedia;
       'shared.quote': SharedQuote;
       'shared.rich-text': SharedRichText;
